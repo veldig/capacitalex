@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CapacitaLex — Formación Jurídica de Excelencia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0C1F3F;
+      --navy-mid: #152D55;
+      --navy-light: #1E3D72;
+      --gold: #C9A84C;
+      --gold-light: #E2C675;
+      --gold-pale: #F5EDD3;
+      --white: #FFFFFF;
+      --off-white: #F7F9FC;
+      --text: #1A2540;
+      --text-muted: #5A6A8A;
+      --border: #DDE3EE;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(12,31,63,0.10);
+      --shadow-lg: 0 12px 48px rgba(12,31,63,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(12,31,63,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.18);
+      padding: 0 40px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .nav-logo-text span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.75);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(201,168,76,0.5);
+      color: var(--gold);
+      padding: 9px 22px;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-ghost:hover { background: rgba(201,168,76,0.12); border-color: var(--gold); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border: none;
+      color: var(--navy);
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,168,76,0.4); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(135deg, rgba(12,31,63,0.97) 0%, rgba(21,45,85,0.92) 50%, rgba(15,35,70,0.97) 100%),
+        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1800&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 120px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(30,61,114,0.4) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 100px;
+      padding: 6px 16px;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 4vw, 58px);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: rgba(255,255,255,0.70);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-hero-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+      padding: 15px 32px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-hero-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,168,76,0.45); }
+
+    .btn-hero-secondary {
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      padding: 14px 30px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255,255,255,0.25);
+      transition: all 0.25s;
+    }
+
+    .btn-hero-secondary:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.45); }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all 0.25s;
+    }
+
+    .hero-card:hover { background: rgba(255,255,255,0.10); transform: translateX(4px); }
+
+    .hero-card-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.1));
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .hero-card-text h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 3px;
+    }
+
+    .hero-card-text p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+    }
+
+    /* ── STATS ── */
+    .stats {
+      background: var(--navy);
+      padding: 40px;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 16px 24px;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 96px 40px; }
+
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .section-header {
+      margin-bottom: 56px;
+    }
+
+    .section-header.centered {
+      text-align: center;
+    }
+
+    .section-header.centered .section-sub {
+      margin: 0 auto;
+    }
+
+    /* ── COURSES ── */
+    .courses { background: var(--off-white); }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .course-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(201,168,76,0.3);
+    }
+
+    .course-card-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      padding: 32px 28px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .course-card-header::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    }
+
+    .course-tag {
+      display: inline-block;
+      background: rgba(201,168,76,0.2);
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .course-card-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+      position: relative;
+      z-index: 1;
+    }
+
+    .course-icon {
+      position: absolute;
+      bottom: 20px; right: 24px;
+      font-size: 42px;
+      opacity: 0.18;
+    }
+
+    .course-card-body {
+      padding: 24px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-meta {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .course-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .course-meta-item svg { flex-shrink: 0; }
+
+    .course-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 24px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .course-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-course {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      color: var(--white);
+      padding: 10px 20px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-course:hover { background: linear-gradient(135deg, var(--navy-mid), var(--navy-light)); transform: translateX(2px); }
+
+    .course-price {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .courses-footer {
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 2px solid var(--navy);
+      color: var(--navy);
+      padding: 13px 30px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover { background: var(--navy); color: var(--white); }
+
+    /* ── FEATURES ── */
+    .features { background: var(--white); }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .feature-icon-wrap {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(12,31,63,0.2);
+    }
+
+    .feature-text h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .feature-text p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .features-visual {
+      position: relative;
+    }
+
+    .features-visual-card {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      border-radius: 20px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .features-visual-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    }
+
+    .fv-header {
+      margin-bottom: 32px;
+    }
+
+    .fv-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .fv-header p { font-size: 14px; color: rgba(255,255,255,0.55); }
+
+    .fv-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .fv-step {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .fv-step-num {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .fv-step-text {
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+      font-weight: 500;
+    }
+
+    .fv-cert {
+      margin-top: 32px;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .fv-cert-icon { font-size: 28px; }
+
+    .fv-cert-text h5 { font-size: 14px; font-weight: 700; color: var(--gold-light); margin-bottom: 2px; }
+    .fv-cert-text p { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+    /* ── DOWNLOAD CTA ── */
+    .download-cta {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      padding: 80px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .download-cta::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px; height: 400px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+    }
+
+    .download-cta-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .download-cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 2.5vw, 36px);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .download-cta p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.6);
+      max-width: 480px;
+    }
+
+    .download-cta-actions {
+      display: flex;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.25s;
+      white-space: nowrap;
+    }
+
+    .btn-download:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,168,76,0.4); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--off-white); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+    }
+
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 14px;
+    }
+
+    .star { color: var(--gold); font-size: 15px; }
+
+    .testimonial-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+      flex-shrink: 0;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .author-info h5 { font-size: 14px; font-weight: 600; color: var(--navy); }
+    .author-info p { font-size: 12px; color: var(--text-muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.6);
+      padding: 64px 40px 32px;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 32px;
+    }
+
+    .footer-brand h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .footer-brand h3 span { color: var(--gold); }
+
+    .footer-brand p {
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .social-btn:hover { background: rgba(201,168,76,0.15); border-color: rgba(201,168,76,0.4); }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col ul li a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    /* ── DIVIDER ── */
+    .gold-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+      margin-top: 14px;
+    }
+
+    .section-header .gold-divider { margin-bottom: 0; }
+    .section-header.centered .gold-divider { margin: 14px auto 0; }
+
+    /* ── CONTACT BADGE ── */
+    .contact-strip {
+      background: var(--gold-pale);
+      border-top: 1px solid rgba(201,168,76,0.25);
+      border-bottom: 1px solid rgba(201,168,76,0.25);
+      padding: 18px 40px;
+    }
+
+    .contact-strip-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .contact-item span:first-child { font-size: 18px; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; gap: 48px; }
+      .hero-right { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      nav .nav-links { display: none; }
+      section { padding: 64px 20px; }
+      .hero { padding: 100px 20px 64px; }
+      .stats { padding: 32px 20px; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 16px; }
+      .stat-item:nth-child(2n) { border-right: none; }
+      .stat-item:last-child, .stat-item:nth-last-child(2) { border-bottom: none; }
+      .courses-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .download-cta-inner { flex-direction: column; text-align: center; }
+      .download-cta-actions { justify-content: center; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+      .contact-strip { padding: 18px 20px; }
+      .contact-strip-inner { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">⚖️</div>
+      <span class="nav-logo-text">Capacita<span>Lex</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#cursos">Cursos</a></li>
+      <li><a href="#beneficios">Beneficios</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="btn-ghost">Entrar</a>
+      <a href="#" class="btn-primary">Regístrate</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          <span>Operador de Capacitación Calificado</span>
+        </div>
+        <h1>
+          Formación jurídica para
+          <em>profesionales del derecho</em>
+        </h1>
+        <p class="hero-desc">
+          Fortalece tus conocimientos en derecho y obtén las herramientas necesarias para una práctica jurídica de excelencia. Cursos virtuales diseñados por expertos.
+        </p>
+        <div class="hero-cta">
+          <a href="#cursos" class="btn-hero-primary">
+            Ver Cursos
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#" class="btn-hero-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Descargar Catálogo
+          </a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-card-icon">🎓</div>
+          <div class="hero-card-text">
+            <h4>Certificado Electrónico</h4>
+            <p>Valida tus conocimientos con certificación oficial</p>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">⏱️</div>
+          <div class="hero-card-text">
+            <h4>100% Virtual y Flexible</h4>
+            <p>Estudia a tu ritmo, empieza cuando quieras</p>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">👨‍⚖️</div>
+          <div class="hero-card-text">
+            <h4>Docentes Especializados</h4>
+            <p>Aprende de los mejores profesionales del derecho</p>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">📋</div>
+          <div class="hero-card-text">
+            <h4>Evaluación de Conocimientos</h4>
+            <p>Prueba práctica al finalizar cada módulo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-number">+50</div>
+        <div class="stat-label">Cursos Disponibles</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">+2K</div>
+        <div class="stat-label">Estudiantes Activos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Virtual y Certificado</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">+10</div>
+        <div class="stat-label">Años de Experiencia</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT STRIP -->
+  <div class="contact-strip" id="contacto">
+    <div class="contact-strip-inner">
+      <div class="contact-item">
+        <span>📞</span>
+        <span>02 3959959 &nbsp;|&nbsp; 0984715615</span>
+      </div>
+      <div class="contact-item">
+        <span>📧</span>
+        <span>info@capacitalex.com</span>
+      </div>
+      <div class="contact-item">
+        <span>🌐</span>
+        <span>Ministerio del Trabajo — Operador Calificado</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- COURSES -->
+  <section class="courses" id="cursos">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag">Nuestros Programas</div>
+        <h2 class="section-title">Cursos de Formación Jurídica</h2>
+        <div class="gold-divider"></div>
+        <p class="section-sub" style="margin-top:16px;">Programas especializados para profesionales del sector público y privado, diseñados para fortalecer tu práctica jurídica.</p>
+      </div>
+      <div class="courses-grid">
+
+        <div class="course-card reveal">
+          <div class="course-card-header">
+            <div class="course-tag">Derecho Administrativo</div>
+            <h3>Actividades de la Administración Pública — Código Orgánico Administrativo</h3>
+            <div class="course-icon">🏛️</div>
+          </div>
+          <div class="course-card-body">
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                8 Horas
+              </div>
+              <div class="course-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                Virtual
+              </div>
+            </div>
+            <p class="course-desc">Conoce las diversas actuaciones de la administración pública: actos administrativos, contratos administrativos y actos normativos. Analiza e interpreta normas relacionadas con el Derecho Administrativo.</p>
+            <div class="course-cta">
+              <a href="#" class="btn-course">
+                ¡Empieza Ya!
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card reveal reveal-delay-1">
+          <div class="course-card-header">
+            <div class="course-tag">Habilidades Jurídicas</div>
+            <h3>Argumentación Jurídica y Técnicas de Persuasión</h3>
+            <div class="course-icon">⚖️</div>
+          </div>
+          <div class="course-card-body">
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                Flexible
+              </div>
+              <div class="course-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                Virtual
+              </div>
+            </div>
+            <p class="course-desc">Desarrolla la capacidad argumentativa y de refutación. Aprende a elaborar silogismos jurídicos y técnicas de convencimiento para auditorios. Fase teórica y práctica integradas.</p>
+            <div class="course-cta">
+              <a href="#" class="btn-course">
+                ¡Empieza Ya!
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card reveal reveal-delay-2">
+          <div class="course-card-header">
+            <div class="course-tag">Procedimiento</div>
+            <h3>Procedimiento Administrativo Ordinario, Sancionador y Coactivo</h3>
+            <div class="course-icon">📜</div>
+          </div>
+          <div class="course-card-body">
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                Flexible
+              </div>
+              <div class="course-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                Virtual
+              </div>
+            </div>
+            <p class="course-desc">Principios y actividades de la administración pública, normas del procedimiento administrativo, recursos en vía administrativa y responsabilidad extracontractual del Estado.</p>
+            <div class="course-cta">
+              <a href="#" class="btn-course">
+                ¡Empieza Ya!
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card reveal reveal-delay-3">
+          <div class="course-card-header">
+            <div class="course-tag">Derecho Territorial</div>
+            <h3>COOTAD — Organización Territorial y Descentralización</h3>
+            <div class="course-icon">🗺️</div>
+          </div>
+          <div class="course-card-body">
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                Flexible
+              </div>
+              <div class="course-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                Virtual
+              </div>
+            </div>
+            <p class="course-desc">Gobiernos Autónomos Descentralizados, niveles de organización del territorio, competencias de los diferentes niveles de gobierno: provincial, cantonal y parroquial.</p>
+            <div class="course-cta">
+              <a href="#" class="btn-course">
+                ¡Empieza Ya!
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card reveal reveal-delay-4">
+          <div class="course-card-header">
+            <div class="course-tag">Derecho Laboral</div>
+            <h3>Código del Trabajo — Contratación y Relaciones Laborales</h3>
+            <div class="course-icon">👔</div>
+          </div>
+          <div class="course-card-body">
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                Flexible
+              </div>
+              <div class="course-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                Virtual
+              </div>
+            </div>
+            <p class="course-desc">Contrato individual de trabajo, elementos esenciales, sujetos y modalidades contractuales aplicables al sector empresarial según el Código del Trabajo ecuatoriano.</p>
+            <div class="course-cta">
+              <a href="#" class="btn-course">
+                ¡Empieza Ya!
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card reveal reveal-delay-5">
+          <div class="course-card-header">
+            <div class="course-tag">Función Legislativa</div>
+            <h3>Asamblea Nacional — Procedimiento Legislativo y Práctica Parlamentaria</h3>
+            <div class="course-icon">🏟️</div>
+          </div>
+          <div class="course-card-body">
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                Flexible
+              </div>
+              <div class="course-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                Virtual
+              </div>
+            </div>
+            <p class="course-desc">Ley Orgánica de la Función Legislativa, procedimiento parlamentario, fiscalización, control político y derechos de participación ciudadana en la Asamblea Nacional.</p>
+            <div class="course-cta">
+              <a href="#" class="btn-course">
+                ¡Empieza Ya!
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="courses-footer">
+        <a href="#" class="btn-outline">
+          Ver todos los cursos
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="beneficios">
+    <div class="section-inner">
+      <div class="features-grid">
+        <div>
+          <div class="section-tag">¿Por qué elegirnos?</div>
+          <h2 class="section-title">Los cursos están diseñados para ti</h2>
+          <div class="gold-divider"></div>
+          <div class="features-list" style="margin-top: 36px;">
+            <div class="feature-item reveal">
+              <div class="feature-icon-wrap">👨‍🏫</div>
+              <div class="feature-text">
+                <h4>Aprende de los mejores profesionales</h4>
+                <p>Docentes con amplia trayectoria en el ámbito jurídico público y privado del Ecuador.</p>
+              </div>
+            </div>
+            <div class="feature-item reveal reveal-delay-1">
+              <div class="feature-icon-wrap">🕐</div>
+              <div class="feature-text">
+                <h4>Empieza en cualquier momento</h4>
+                <p>Accede al contenido cuando lo necesites, sin horarios fijos ni restricciones de inicio.</p>
+              </div>
+            </div>
+            <div class="feature-item reveal reveal-delay-2">
+              <div class="feature-icon-wrap">📊</div>
+              <div class="feature-text">
+                <h4>Evaluación de conocimientos</h4>
+                <p>Prueba tu aprendizaje con evaluaciones prácticas al finalizar cada módulo del curso.</p>
+              </div>
+            </div>
+            <div class="feature-item reveal reveal-delay-3">
+              <div class="feature-icon-wrap">💬</div>
+              <div class="feature-text">
+                <h4>Comparte tus inquietudes</h4>
+                <p>Accede a soporte y foros de discusión para resolver dudas con tutores especializados.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="features-visual reveal reveal-delay-1">
+          <div class="features-visual-card">
+            <div class="fv-header">
+              <h3>Proceso de Aprendizaje</h3>
+              <p>Tu camino hacia la excelencia jurídica</p>
+            </div>
+            <div class="fv-steps">
+              <div class="fv-step">
+                <div class="fv-step-num">1</div>
+                <div class="fv-step-text">Regístrate y elige tu curso</div>
+              </div>
+              <div class="fv-step">
+                <div class="fv-step-num">2</div>
+                <div class="fv-step-text">Estudia a tu propio ritmo</div>
+              </div>
+              <div class="fv-step">
+                <div class="fv-step-num">3</div>
+                <div class="fv-step-text">Culmina dentro del plazo máximo</div>
+              </div>
+              <div class="fv-step">
+                <div class="fv-step-num">4</div>
+                <div class="fv-step-text">Supera la evaluación final</div>
+              </div>
+              <div class="fv-step">
+                <div class="fv-step-num">5</div>
+                <div class="fv-step-text">Recibe tu certificado electrónico</div>
+              </div>
+            </div>
+            <div class="fv-cert">
+              <div class="fv-cert-icon">🏅</div>
+              <div class="fv-cert-text">
+                <h5>Certificado Electrónico de Aprobación</h5>
+                <p>Avalado por el Ministerio del Trabajo del Ecuador</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-inner">
+      <div class="section-header centered">
+        <div class="section-tag">Testimonios</div>
+        <h2 class="section-title">Lo que dicen nuestros estudiantes</h2>
+        <div class="gold-divider"></div>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="testimonial-text">"El curso de Derecho Administrativo fue excelente. Los contenidos son actualizados y los docentes dominan perfectamente la materia. Muy recomendado para servidores públicos."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">M</div>
+            <div class="author-info">
+              <h5>María Fernanda L.</h5>
+              <p>Servidora Pública — Quito</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="testimonial-text">"La flexibilidad de horarios fue clave para mí. Pude avanzar a mi ritmo y obtener mi certificado sin descuidar mi trabajo. La plataforma es intuitiva y el soporte es rápido."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">C</div>
+            <div class="author-info">
+              <h5>Carlos Eduardo V.</h5>
+              <p>Abogado — Guayaquil</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="testimonial-text">"El módulo de Argumentación Jurídica transformó mi forma de presentar casos. Las técnicas aprendidas son directamente aplicables en el día a día profesional."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">A</div>
+            <div class="author-info">
+              <h5>Alejandra R.</h5>
+              <p>Asesora Legal — Cuenca</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD CTA -->
+  <div class="download-cta">
+    <div class="download-cta-inner">
+      <div>
+        <h2>¿Quieres conocer todos nuestros programas?</h2>
+        <p>Descarga el catálogo completo de cursos y encuentra el programa que mejor se adapta a tus necesidades profesionales.</p>
+      </div>
+      <div class="download-cta-actions">
+        <a href="#" class="btn-download">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Descargar Catálogo
+        </a>
+        <a href="#" class="btn-ghost" style="white-space:nowrap;">Regístrate Ahora</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>Capacita<span>Lex</span></h3>
+          <p>Plataforma líder de formación jurídica virtual en Ecuador. Operador de Capacitación Calificado por el Ministerio del Trabajo.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn">📘</a>
+            <a href="#" class="social-btn">🐦</a>
+            <a href="#" class="social-btn">📸</a>
+            <a href="#" class="social-btn">💼</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Plataforma</h4>
+          <ul>
+            <li><a href="#">Cursos</a></li>
+            <li><a href="#">Catálogo</a></li>
+            <li><a href="#">Certificaciones</a></li>
+            <li><a href="#">Entrar</a></li>
+            <li><a href="#">Registrarse</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Áreas</h4>
+          <ul>
+            <li><a href="#">Derecho Administrativo</a></li>
+            <li><a href="#">Derecho Laboral</a></li>
+            <li><a href="#">Derecho Territorial</a></li>
+            <li><a href="#">Función Legislativa</a></li>
+            <li><a href="#">Argumentación</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="#">02 3959959</a></li>
+            <li><a href="#">0984715615</a></li>
+            <li><a href="#">info@capacitalex.com</a></li>
+            <li><a href="#">Quito, Ecuador</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 CapacitaLex. Todos los derechos reservados.</p>
+        <p>Operador de Capacitación Calificado — <a href="#">Ministerio del Trabajo</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Navbar scroll effect
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.boxShadow = window.scrollY > 20
+        ? '0 4px 30px rgba(0,0,0,0.3)'
+        : 'none';
+    });
+  </script>
+</body>
+</html>
